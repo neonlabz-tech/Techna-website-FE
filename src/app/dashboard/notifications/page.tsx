@@ -1,7 +1,17 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Bell, CheckCheck } from 'lucide-react';
+import {
+  AlertTriangle,
+  Award,
+  Bell,
+  Calendar,
+  CheckCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  CreditCard,
+  FileText,
+} from 'lucide-react';
 import { useNotificationStore } from '@/store/notificationStore';
 import { useAuthStore } from '@/store/authStore';
 
@@ -22,16 +32,60 @@ function timeAgo(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString();
 }
 
-function getTypeIcon(type: string): string {
+function cleanTitle(title: string): string {
+  return title.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim() || title;
+}
+
+function renderTypeIcon(type: string) {
   switch (type) {
-    case 'exam_notice': return '📝';
-    case 'payment_reminder': return '⚠️';
-    case 'payment_confirmed': return '💰';
-    case 'result_published': return '📊';
-    case 'registration_approved': return '✅';
-    case 'attendance': return '📋';
-    case 'timetable': return '📅';
-    default: return '🔔';
+    case 'exam_notice':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+          <FileText className="h-4 w-4" />
+        </span>
+      );
+    case 'payment_reminder':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+          <AlertTriangle className="h-4 w-4" />
+        </span>
+      );
+    case 'payment_confirmed':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <CreditCard className="h-4 w-4" />
+        </span>
+      );
+    case 'result_published':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <Award className="h-4 w-4" />
+        </span>
+      );
+    case 'registration_approved':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <CheckCircle2 className="h-4 w-4" />
+        </span>
+      );
+    case 'attendance':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+          <ClipboardCheck className="h-4 w-4" />
+        </span>
+      );
+    case 'timetable':
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+          <Calendar className="h-4 w-4" />
+        </span>
+      );
+    default:
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#005A8D]/10 text-[#005A8D]">
+          <Bell className="h-4 w-4" />
+        </span>
+      );
   }
 }
 
@@ -71,7 +125,7 @@ export default function NotificationsPage() {
   return (
     <div className="max-w-3xl mx-auto">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Notifications</h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -121,9 +175,7 @@ export default function NotificationsPage() {
                 }}
               >
                 <div className="flex gap-4">
-                  <span className="text-xl flex-shrink-0 mt-0.5">
-                    {getTypeIcon(notification.type)}
-                  </span>
+                  {renderTypeIcon(notification.type)}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -134,7 +186,7 @@ export default function NotificationsPage() {
                               : 'font-medium text-gray-700'
                           }`}
                         >
-                          {notification.title}
+                          {cleanTitle(notification.title)}
                         </p>
                         <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-medium rounded-full bg-gray-100 text-gray-600">
                           {getTypeLabel(notification.type)}

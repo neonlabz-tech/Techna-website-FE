@@ -346,12 +346,12 @@ export default function PaymentsSection() {
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
-            <label className="text-xs text-gray-500">Subject:</label>
+          <div className="flex w-full sm:w-auto min-w-0 items-center gap-2">
+            <label className="text-xs text-gray-500 shrink-0">Subject:</label>
             <select
               value={moduleFilter}
               onChange={(e) => setModuleFilter(e.target.value)}
-              className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full sm:w-auto max-w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Subjects</option>
               {modules.map((m) => (
@@ -389,9 +389,9 @@ export default function PaymentsSection() {
 
                 return (
                   <div key={payment._id || payment.receiptNo} className="p-4">
-                    <div className="mb-2 flex items-start justify-between">
-                      <div>
-                        <p className="text-sm font-semibold text-gray-900">
+                    <div className="mb-2 flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-gray-900 break-words">
                           {payment.moduleName || '-'}
                         </p>
                         <p className="mt-0.5 text-xs text-gray-400">
@@ -400,7 +400,7 @@ export default function PaymentsSection() {
                       </div>
 
                       <span
-                        className={`flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-semibold ${cfg.color}`}
+                        className={`shrink-0 flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-semibold ${cfg.color}`}
                       >
                         <Icon className="h-3 w-3" /> {cfg.label}
                       </span>
@@ -524,7 +524,7 @@ export default function PaymentsSection() {
               </table>
             </div>
 
-            <div className="flex items-center justify-between border-t border-gray-100 bg-gray-50 p-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-gray-100 bg-gray-50 p-4">
               <p className="text-xs text-gray-400">
                 Total:{' '}
                 <strong>
