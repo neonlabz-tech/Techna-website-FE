@@ -5,9 +5,12 @@ import type { AuthState, Student } from '../types';
 const AUTH_STORAGE_KEY = 'techna-auth';
 const TOKEN_STORAGE_KEYS = ['token', 'access_token', 'accessToken'];
 
-// 'local'  -> "Remember me" ON: session is persisted and survives a page refresh.
-// 'memory' -> "Remember me" OFF: nothing is persisted, so a refresh logs the user out.
-let authStorageTarget: 'local' | 'memory' = 'memory';
+// 'local'   -> "Remember me" ON: persisted in localStorage across browser restarts.
+// 'session' -> "Remember me" OFF: persisted in sessionStorage so page reloads stay logged in.
+let authStorageTarget: 'local' | 'session' =
+  typeof window !== 'undefined' && window.localStorage.getItem(AUTH_STORAGE_KEY)
+    ? 'local'
+    : 'session';
 
 const getLocalStorage = () =>
   typeof window === 'undefined' ? null : window.localStorage;
@@ -27,15 +30,10 @@ const clearAllAuthStorages = () => {
 };
 
 const writeToken = (token: string, rememberMe: boolean) => {
-  // Always clear any stale tokens from both storages first.
   clearAllAuthStorages();
 
-  // Only persist the raw token when "Remember me" is enabled.
-  // Otherwise the token lives in-memory (zustand state) only and is
-  // cleared on refresh.
-  if (rememberMe) {
-    getLocalStorage()?.setItem('token', token);
-  }
+  const targetStorage = rememberMe ? getLocalStorage() : getSessionStorage();
+  targetStorage?.setItem('token', token);
 };
 
 const isValidStudent = (data: unknown): data is Student => {
@@ -50,20 +48,14 @@ const isValidStudent = (data: unknown): data is Student => {
 
 const authStorage: StateStorage = {
   getItem: (name) => {
-    // Only localStorage persists a session across refreshes
-    // (the "Remember me" case). sessionStorage is intentionally ignored
-    // so that non-remembered sessions are dropped on refresh.
-    return getLocalStorage()?.getItem(name) ?? null;
+    return (
+      getLocalStorage()?.getItem(name) ??
+      getSessionStorage()?.getItem(name) ??
+      null
+    );
   },
 
   setItem: (name, value) => {
-    // When "Remember me" is OFF we keep auth in-memory only, so skip
-    // persisting entirely. A refresh then has no stored session and the
-    // user is logged out.
-    if (authStorageTarget !== 'local') {
-      return;
-    }
-
     try {
       const parsed = JSON.parse(value);
 
@@ -75,7 +67,9 @@ const authStorage: StateStorage = {
       return;
     }
 
-    getLocalStorage()?.setItem(name, value);
+    const targetStorage =
+      authStorageTarget === 'local' ? getLocalStorage() : getSessionStorage();
+    targetStorage?.setItem(name, value);
   },
 
   removeItem: () => {
@@ -92,7 +86,7 @@ export const useAuthStore = create<AuthState>()(
       hasHydrated: false,
 
       login: (student: Student | null, token: string, rememberMe = false) => {
-        authStorageTarget = rememberMe ? 'local' : 'memory';
+        authStorageTarget = rememberMe ? 'local' : 'session';
 
         const validStudent = isValidStudent(student) ? student : null;
 

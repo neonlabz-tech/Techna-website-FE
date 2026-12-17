@@ -481,7 +481,7 @@ export default function ResultsSection() {
 
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0 space-y-5 overflow-hidden">
-      <section className="min-w-0 rounded-2xl bg-gradient-to-r from-[#008AD8] to-[#34BFF3] px-5 py-6 text-white shadow-sm sm:px-6">
+      <section className="min-w-0 rounded-2xl bg-gradient-to-r from-[#005A8D] to-[#0088C6] px-5 py-6 text-white shadow-sm sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <div className="mt-0.5 rounded-lg bg-white/15 p-2.5">

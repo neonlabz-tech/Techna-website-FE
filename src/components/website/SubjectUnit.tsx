@@ -184,26 +184,28 @@ export default function SubjectUnit() {
         ) : (
           // ---- Simple single-column list (no grade split, e.g. ICT) ----
           <div className="overflow-hidden rounded-xl border border-[#C1C6D7] bg-white shadow-sm">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead>
-                <tr className="bg-[#0183CB]/10 text-[#1B1C1C]">
-                  <th className="w-28 whitespace-nowrap p-3 font-semibold sm:w-32 sm:p-4">
-                    அலகு
-                  </th>
-                  <th className="p-3 font-semibold sm:p-4">தலைப்பு</th>
-                </tr>
-              </thead>
-              <tbody>
-                {units.map((u) => (
-                  <tr key={u.unitNo} className="border-t border-[#E5E7EB]">
-                    <td className="p-3 align-top font-medium text-[#0183CB] sm:p-4">
-                      {u.unitNo}
-                    </td>
-                    <td className="p-3 align-top sm:p-4">{u.title}</td>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#0183CB]/10 text-[#1B1C1C]">
+                    <th className="w-28 whitespace-nowrap p-3 font-semibold sm:w-32 sm:p-4">
+                      அலகு
+                    </th>
+                    <th className="p-3 font-semibold sm:p-4">தலைப்பு</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {units.map((u) => (
+                    <tr key={u.unitNo} className="border-t border-[#E5E7EB]">
+                      <td className="p-3 align-top font-medium text-[#0183CB] sm:p-4">
+                        {u.unitNo}
+                      </td>
+                      <td className="p-3 align-top sm:p-4">{u.title}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>

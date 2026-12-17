@@ -1,7 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Bell, CheckCheck, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Award,
+  Bell,
+  Calendar,
+  CheckCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  CreditCard,
+  FileText,
+  X,
+} from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useNotificationStore } from '@/store/notificationStore';
 import type { Notification } from '@/api/notification.api';
@@ -23,24 +34,60 @@ function timeAgo(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString();
 }
 
-function getTypeIcon(type: string): string {
+function cleanTitle(title: string): string {
+  return title.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim() || title;
+}
+
+function renderTypeIcon(type: string) {
   switch (type) {
     case 'exam_notice':
-      return '📝';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+          <FileText className="h-4 w-4" />
+        </span>
+      );
     case 'payment_reminder':
-      return '⚠️';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+          <AlertTriangle className="h-4 w-4" />
+        </span>
+      );
     case 'payment_confirmed':
-      return '💰';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+          <CreditCard className="h-4 w-4" />
+        </span>
+      );
     case 'result_published':
-      return '📊';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+          <Award className="h-4 w-4" />
+        </span>
+      );
     case 'registration_approved':
-      return '✅';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+          <CheckCircle2 className="h-4 w-4" />
+        </span>
+      );
     case 'attendance':
-      return '📋';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+          <ClipboardCheck className="h-4 w-4" />
+        </span>
+      );
     case 'timetable':
-      return '📅';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+          <Calendar className="h-4 w-4" />
+        </span>
+      );
     default:
-      return '🔔';
+      return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#005A8D]/10 text-[#005A8D]">
+          <Bell className="h-4 w-4" />
+        </span>
+      );
   }
 }
 
@@ -72,6 +119,15 @@ export default function NotificationBell() {
       disconnect();
     };
   }, [token]);
+
+  // Join batch room once student profile hydrates
+  const socket = useNotificationStore((s) => s.socket);
+  useEffect(() => {
+    const batch = (student as any)?.batch;
+    if (socket?.connected && batch) {
+      socket.emit('join-batch', { batch });
+    }
+  }, [socket, (student as any)?.batch]);
 
   // Fetch notifications when dropdown opens
   useEffect(() => {
@@ -125,7 +181,7 @@ export default function NotificationBell() {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
+        <div className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] max-w-80 sm:w-96 sm:max-w-none bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gray-50">
             <h3 className="text-sm font-semibold text-gray-900">Notifications</h3>
@@ -170,9 +226,7 @@ export default function NotificationBell() {
                   onClick={(e) => handleMarkAsRead(e, notification)}
                 >
                   <div className="flex gap-3">
-                    <span className="text-lg flex-shrink-0 mt-0.5">
-                      {getTypeIcon(notification.type)}
-                    </span>
+                    {renderTypeIcon(notification.type)}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <p
@@ -180,7 +234,7 @@ export default function NotificationBell() {
                             !notification.isRead ? 'font-semibold text-gray-900' : 'font-medium text-gray-700'
                           }`}
                         >
-                          {notification.title}
+                          {cleanTitle(notification.title)}
                         </p>
                         {!notification.isRead && (
                           <span className="flex-shrink-0 w-2 h-2 mt-1.5 bg-blue-500 rounded-full" />

@@ -1,7 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useEffect } from 'react';
 import PrivateHeader from '../components/shared/PrivateHeader';
-import WhatsAppButton from '../components/shared/WhatsAppButton';
 import { useAuthStore } from '../store/authStore';
 import { authApi } from '../api/auth.api';
 
@@ -52,7 +51,6 @@ export default function PrivateLayout() {
       <main className="mx-auto w-full max-w-7xl min-w-0 px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
         <Outlet />
       </main>
-      <WhatsAppButton />
     </div>
   );
 }

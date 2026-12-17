@@ -488,7 +488,7 @@ export default function TeacherProfileSection() {
                 {teacher.email && (
                   <a
                     href={`mailto:${teacher.email}`}
-                    className="flex items-center gap-2 text-[#0183CB] hover:underline"
+                    className="flex items-center gap-2 min-w-0 break-all text-[#0183CB] hover:underline"
                   >
                     <Mail className="w-4 h-4 shrink-0" />
                     {teacher.email}
