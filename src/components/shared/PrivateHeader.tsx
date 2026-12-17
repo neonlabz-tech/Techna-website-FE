@@ -104,8 +104,8 @@ export default function PrivateHeader() {
                 href={link.path}
                 className={`rounded-md px-4 py-1.5 text-xs font-semibold transition-all ${
                   isActive(link.path)
-                    ? 'bg-sky-500 text-white shadow-sm'
-                    : 'text-[#0183CB] hover:bg-sky-50 hover:text-sky-600'
+                    ? 'bg-[#005A8D] text-white shadow-sm'
+                    : 'text-[#005A8D] hover:bg-[#005A8D]/10 hover:text-[#005A8D]'
                 }`}
               >
                 {link.label}
@@ -218,8 +218,8 @@ export default function PrivateHeader() {
                   href={link.path}
                   className={`rounded-lg px-4 py-2.5 text-sm font-medium ${
                     isActive(link.path)
-                      ? 'bg-sky-500 text-white'
-                      : 'text-gray-600 hover:bg-sky-50 hover:text-sky-600'
+                      ? 'bg-[#005A8D] text-white'
+                      : 'text-gray-600 hover:bg-[#005A8D]/10 hover:text-[#005A8D]'
                   }`}
                 >
                   {link.label}

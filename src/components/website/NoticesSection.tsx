@@ -96,14 +96,15 @@ export default function NoticesSection({
         }
       >
         <div className="mx-auto w-full max-w-[1250px] px-4">
-                <div className="mb-4 text-center">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0183CB]">
+        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+          <div className="mb-5 text-center">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#005A8D]">
               Latest Updates
             </span>
 
             <h2 className="mt-1 text-2xl font-normal text-gray-900 sm:text-3xl">
-  Notices & Announcements
-</h2>
+              Notices &amp; Announcements
+            </h2>
 
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-gray-500">
               Stay updated with the latest exam schedules, assignments,
@@ -111,7 +112,13 @@ export default function NoticesSection({
             </p>
           </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`grid gap-4 ${
+              visibleAnnouncements.length <= 1
+                ? 'grid-cols-1'
+                : 'grid-cols-1 md:grid-cols-2'
+            }`}
+          >
                  {loading && (
               <div className="col-span-full rounded-md border border-gray-200 bg-white p-6 text-center text-sm text-gray-500 shadow-sm">
                 Loading announcements...
@@ -128,14 +135,14 @@ export default function NoticesSection({
                 visibleAnnouncements.map((notice) => (
                   <div
                     key={notice._id || `${notice.title}-${notice.date}`}
-                    className="flex min-h-[220px] flex-col rounded-md border border-gray-200 bg-white p-5 shadow-sm"
+                    className="flex min-h-[200px] flex-col rounded-xl border border-gray-200 bg-gray-50/40 p-5"
                   >
 
                   <h3 className="mb-2 text-base font-bold leading-snug text-gray-900">
                     {notice.title || 'Untitled'}
                   </h3>
 
-                  <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-[#0183CB]">
+                  <p className="mb-4 text-[11px] font-bold uppercase tracking-wider text-[#005A8D]">
                     {formatDateUpper(notice.date)}
                   </p>
 
@@ -146,14 +153,15 @@ export default function NoticesSection({
                   <button
                     type="button"
                     onClick={() => setSelectedNotice(notice)}
-                    className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-bold text-[#0183CB] transition hover:text-[#0183CB]"
+                    className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-bold text-[#005A8D] transition hover:opacity-80"
                   >
                     View Full Schedule
-                    <ArrowRight className="h-4 w-4 text-[#0183CB]" />
+                    <ArrowRight className="h-4 w-4 text-[#005A8D]" />
                   </button>
                 </div>
               ))}
           </div>
+        </div>
         </div>
       </section>
 

@@ -66,7 +66,7 @@ export default function HeroSection() {
       <div
         className="hidden sm:block absolute top-1/2 -translate-y-1/2 right-[-1%] select-none pointer-events-none leading-none whitespace-nowrap"
         style={{
-          fontFamily: "'Bebas Neue', sans-serif",
+          fontFamily: "var(--font-bebas-neue), 'Bebas Neue', sans-serif",
           fontSize: "clamp(130px, 20vw, 240px)",
           color: "transparent",
           WebkitTextStroke: "1px rgba(232,184,75,0.055)",
@@ -81,38 +81,35 @@ export default function HeroSection() {
 
       {/* MAIN CONTENT */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col max-w-[520px]">
+        <div className="flex flex-col max-w-[700px]">
 
           {/* Headline */}
           <h1
-            className="mb-3 sm:mb-4 lg:mb-5 leading-[0.92]"
+            className="mb-3 sm:mb-4 lg:mb-5 leading-[1.08] font-extrabold tracking-tight"
             style={{
-              fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: "clamp(40px, 8vw, 84px)",
-              letterSpacing: "-0.01em",
+              fontFamily: "var(--font-montserrat), sans-serif",
+              fontSize: "clamp(40px, 5.4vw, 88px)",
             }}
           >
-            <span className="block text-[#34BFF3]">Build</span>
-            <span
-              className="block"
-              style={{ color: "transparent", WebkitTextStroke: "2px #34BFF3" }}
-            >
-              Your
+            <span className="block text-white whitespace-nowrap">
+              Build Your Dreams
             </span>
-            <span className="block text-[#34BFF3]">Dreams with</span>
-            <span className="block text-[#34BFF3]">Technology</span>
+            <span className="block text-[#34BFF3] whitespace-nowrap">
+              With Technology.
+            </span>
           </h1>
 
           {/* Description */}
           <p
-            className="text-white font-medium mb-5 sm:mb-6 lg:mb-7 leading-relaxed text-[12.5px] sm:text-[13.5px] lg:text-[14.5px]"
-            style={{ maxWidth: "360px" }}
+            className="text-white/95 font-normal mb-5 sm:mb-6 lg:mb-7 leading-snug text-[15px] sm:text-[17px] lg:text-[19px]"
+            style={{
+              fontFamily: "var(--font-montserrat), sans-serif",
+              maxWidth: "620px",
+            }}
           >
             Empowering minds. Shaping leaders.
             <br />
-            Join a community that inspires
-            <br />
-            innovation and excellence.
+            Join a community that inspires innovation and excellence.
           </p>
 
           {/* CTA Button */}
@@ -122,13 +119,13 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 text-white font-bold uppercase tracking-[0.07em] rounded-xl border-none cursor-pointer transition-all duration-200 hover:-translate-y-[2px] hover:brightness-110 active:scale-[0.98]"
               style={{
                 background: "linear-gradient(90deg,#1a9fd4 0%,#34BFF3 50%,#6dd5f7 100%)",
-                fontSize: "10.5px",
-                height: "36px",
-                paddingLeft: "18px",
-                paddingRight: "18px",
+                fontSize: "12px",
+                height: "42px",
+                paddingLeft: "22px",
+                paddingRight: "22px",
               }}
             >
-              Discover More <ArrowRight className="w-[12px] h-[12px]" />
+              Discover More <ArrowRight className="w-[14px] h-[14px]" />
             </button>
           </div>
 
@@ -147,15 +144,13 @@ export default function HeroSection() {
               {stats.map(({ icon: Icon, value, label }, index) => (
                 <div
                   key={label}
-                  className={`flex items-center gap-2 py-2 ${
-                    index % 2 !== 0
-                      ? "pl-3 border-l border-dashed border-[#34BFF3]/40"
-                      : ""
-                  } ${
-                    index >= 2
+                  className={`flex items-center gap-2 py-2 ${index % 2 !== 0
+                    ? "pl-3 border-l border-dashed border-[#34BFF3]/40"
+                    : ""
+                    } ${index >= 2
                       ? "border-t border-dashed border-[#34BFF3]/40 pt-2"
                       : ""
-                  }`}
+                    }`}
                 >
                   <Icon className="text-[#34BFF3] shrink-0 w-[16px] h-[16px]" />
                   <div className="flex flex-col leading-none">

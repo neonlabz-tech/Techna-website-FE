@@ -257,7 +257,7 @@ export default function ProfileSection() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-[#0183CB] to-[#34BFF3] rounded-3xl p-6 md:p-8 text-white">
+      <div className="bg-gradient-to-r from-[#005A8D] to-[#0088C6] rounded-3xl p-6 md:p-8 text-white">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
           <div className="relative">
             <div className="w-24 h-24 rounded-2xl overflow-hidden bg-white shadow-xl">
@@ -328,8 +328,8 @@ export default function ProfileSection() {
       </div>
 
       {activeTab === 'personal' && (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-          <div className="flex items-center justify-between mb-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <h2 className="font-bold text-gray-900 text-lg">
               Personal Information
             </h2>
@@ -673,7 +673,7 @@ export default function ProfileSection() {
             <button
               onClick={handlePasswordChange}
               disabled={pwSaving}
-              className="w-full py-3 bg-gradient-to-r from-[#0183CB] to-[#34BFF3] text-white rounded-xl text-sm font-semibold shadow-md hover:opacity-90 disabled:opacity-60 transition-all"
+              className="w-full py-3 bg-gradient-to-r from-[#005A8D] to-[#0088C6] text-white rounded-xl text-sm font-semibold shadow-md hover:opacity-90 disabled:opacity-60 transition-all"
             >
               {pwSaving ? 'Updating...' : 'Update Password'}
             </button>

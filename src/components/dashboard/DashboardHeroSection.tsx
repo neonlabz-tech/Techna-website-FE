@@ -114,7 +114,18 @@ export default function DashboardHeroSection() {
     );
   }, [releasedResults]);
 
-  const recentResults = releasedResults.slice(0, 3);
+  const highestResult = useMemo(() => {
+    const validResults = releasedResults.filter(
+      (r) => Number(r.marks) >= 0 && Number(r.maxMarks ?? 100) > 0,
+    );
+    if (validResults.length === 0) return releasedResults[0] ?? null;
+
+    return validResults.reduce((best, current) => {
+      const bestPct = Number(best.marks) / Number(best.maxMarks ?? 100);
+      const currentPct = Number(current.marks) / Number(current.maxMarks ?? 100);
+      return currentPct > bestPct ? current : best;
+    });
+  }, [releasedResults]);
 
   const announcementCount = useMemo(() => {
     const studentBatch = student?.batch?.trim();
@@ -152,10 +163,10 @@ export default function DashboardHeroSection() {
   const stats = [
     {
       icon: Award,
-      label: 'Latest Grade',
-      value: recentResults[0]?.grade || '-',
-      sub: recentResults[0]?.moduleName || 'No results yet',
-      color: 'text-[#38BDF8] bg-sky-50',
+      label: 'Highest Grade',
+      value: highestResult?.grade || '-',
+      sub: highestResult?.moduleName || 'No results yet',
+      color: 'text-[#005A8D] bg-[#005A8D]/10',
     },
     {
       icon: TrendingUp,
@@ -183,11 +194,11 @@ export default function DashboardHeroSection() {
   return (
     <section className="mx-auto w-full max-w-[1250px] px-4 py-4">
       <div className="space-y-5">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0183CB] to-[#34BFF3] px-5 py-5 text-white shadow-sm md:px-7 md:py-6">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#005A8D] to-[#0088C6] px-5 py-5 text-white shadow-sm md:px-7 md:py-6">
           <div className="absolute -right-10 -top-16 h-52 w-52 rounded-full bg-white/10" />
           <div className="absolute right-16 -bottom-16 h-28 w-28 rounded-full bg-white/10" />
 
-          <div className="relative z-10 flex items-start gap-4">
+          <div className="relative z-10 flex flex-col sm:flex-row items-start gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/30 bg-white/20 shadow-xl md:h-20 md:w-20">
               {profileImage ? (
                 <img
@@ -200,9 +211,13 @@ export default function DashboardHeroSection() {
               )}
             </div>
 
-            <div className="flex-1">
-              <h1 className="text-2xl font-extrabold tracking-wide md:text-3xl">
-                {studentFullName?.toUpperCase() || 'STUDENT'}! 👋
+            <div className="flex-1 min-w-0 w-full">
+              <h1 className="flex flex-wrap items-center gap-2.5 text-2xl font-extrabold tracking-wide md:text-3xl break-words">
+                <span>{studentFullName?.toUpperCase() || 'STUDENT'}</span>
+                <span className="relative flex h-3 w-3 shrink-0" title="Active">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]" />
+                </span>
               </h1>
 
               <p className="mt-1 text-xs text-white/85 md:text-sm">

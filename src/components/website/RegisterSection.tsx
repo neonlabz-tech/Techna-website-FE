@@ -732,7 +732,7 @@ export default function RegisterSection() {
                 {errors.contactAddress && <p className="text-red-500 text-xs mt-1">{errors.contactAddress}</p>}
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Postal Code <span className="text-red-500">*</span></label>
                   <input value={form.postalCode} onChange={e => set('postalCode', e.target.value)} placeholder="Postal code" className={inputCls(errors.postalCode)} />
@@ -968,13 +968,13 @@ export default function RegisterSection() {
 
               <div className="bg-blue-50 rounded-2xl p-5 border border-blue-100">
                 <h4 className="font-semibold text-blue-900 mb-3 text-sm">Application Summary</h4>
-                <div className="space-y-1.5 text-sm text-gray-700">
-                  <div className="flex justify-between"><span className="text-gray-500">Full Name:</span><span className="font-medium">{form.fullNameEnglish || '–'}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">NIC:</span><span className="font-medium">{form.nicNo || '–'}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">Email:</span><span className="font-medium">{form.email || '–'}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">District:</span><span className="font-medium">{form.administrativeDistrict || '–'}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">Batch:</span><span className="font-medium">{form.batch || '–'}</span></div>
-                  <div className="flex justify-between gap-4"><span className="text-gray-500">Subjects:</span><span className="font-medium text-right">{form.subjects.length > 0 ? form.subjects.map(subjectLabel).join(', ') : '–'}</span></div>
+                <div className="space-y-2 text-sm text-gray-700">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4"><span className="text-gray-500 shrink-0">Full Name:</span><span className="font-medium break-words sm:text-right">{form.fullNameEnglish || '–'}</span></div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4"><span className="text-gray-500 shrink-0">NIC:</span><span className="font-medium break-words sm:text-right">{form.nicNo || '–'}</span></div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4"><span className="text-gray-500 shrink-0">Email:</span><span className="font-medium break-all sm:text-right">{form.email || '–'}</span></div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4"><span className="text-gray-500 shrink-0">District:</span><span className="font-medium break-words sm:text-right">{form.administrativeDistrict || '–'}</span></div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4"><span className="text-gray-500 shrink-0">Batch:</span><span className="font-medium break-words sm:text-right">{form.batch || '–'}</span></div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4"><span className="text-gray-500 shrink-0">Subjects:</span><span className="font-medium break-words sm:text-right">{form.subjects.length > 0 ? form.subjects.map(subjectLabel).join(', ') : '–'}</span></div>
                 </div>
               </div>
 
