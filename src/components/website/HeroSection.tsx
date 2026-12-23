@@ -88,13 +88,13 @@ export default function HeroSection() {
             className="mb-3 sm:mb-4 lg:mb-5 leading-[1.08] font-extrabold tracking-tight"
             style={{
               fontFamily: "var(--font-montserrat), sans-serif",
-              fontSize: "clamp(40px, 5.4vw, 88px)",
+              fontSize: "clamp(28px, 5.4vw, 88px)",
             }}
           >
-            <span className="block text-white whitespace-nowrap">
+            <span className="block text-white sm:whitespace-nowrap">
               Build Your Dreams
             </span>
-            <span className="block text-[#34BFF3] whitespace-nowrap">
+            <span className="block text-[#34BFF3] sm:whitespace-nowrap">
               With Technology.
             </span>
           </h1>
