@@ -4,6 +4,7 @@ export type Announcement = {
   _id?: string;
   title: string;
   date: string;
+  expiryDate?: string;
   audience: 'All Students';
   batch?: string;
   content: string;

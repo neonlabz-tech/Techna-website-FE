@@ -14,6 +14,10 @@ type Result = {
   grade?: string;
   moduleName?: string;
   hasResult?: boolean;
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+  date?: string | null;
 };
 
 export default function DashboardHeroSection() {
@@ -114,17 +118,18 @@ export default function DashboardHeroSection() {
     );
   }, [releasedResults]);
 
-  const highestResult = useMemo(() => {
-    const validResults = releasedResults.filter(
-      (r) => Number(r.marks) >= 0 && Number(r.maxMarks ?? 100) > 0,
-    );
-    if (validResults.length === 0) return releasedResults[0] ?? null;
-
-    return validResults.reduce((best, current) => {
-      const bestPct = Number(best.marks) / Number(best.maxMarks ?? 100);
-      const currentPct = Number(current.marks) / Number(current.maxMarks ?? 100);
-      return currentPct > bestPct ? current : best;
+  const latestResult = useMemo(() => {
+    if (releasedResults.length === 0) return null;
+    const sorted = [...releasedResults].sort((a, b) => {
+      const aTime = new Date(
+        a.publishedAt || a.updatedAt || a.createdAt || a.date || 0,
+      ).getTime();
+      const bTime = new Date(
+        b.publishedAt || b.updatedAt || b.createdAt || b.date || 0,
+      ).getTime();
+      return (Number.isNaN(bTime) ? 0 : bTime) - (Number.isNaN(aTime) ? 0 : aTime);
     });
+    return sorted[0] ?? null;
   }, [releasedResults]);
 
   const announcementCount = useMemo(() => {
@@ -163,17 +168,10 @@ export default function DashboardHeroSection() {
   const stats = [
     {
       icon: Award,
-      label: 'Highest Grade',
-      value: highestResult?.grade || '-',
-      sub: highestResult?.moduleName || 'No results yet',
+      label: 'Latest Results',
+      value: latestResult?.grade || '-',
+      sub: latestResult?.moduleName || 'No results yet',
       color: 'text-[#005A8D] bg-[#005A8D]/10',
-    },
-    {
-      icon: TrendingUp,
-      label: 'Average Marks',
-      value: avgScore ? `${avgScore}%` : '-',
-      sub: 'All Subjects',
-      color: 'text-green-600 bg-green-50',
     },
     {
       icon: BookOpen,
@@ -251,7 +249,7 @@ export default function DashboardHeroSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {stats.map((item) => {
             const Icon = item.icon;
 

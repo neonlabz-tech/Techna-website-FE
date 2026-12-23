@@ -423,18 +423,33 @@ export default function DashboardHomeSection() {
   const examNotices = useMemo(() => {
     const now = new Date();
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const studentBatch = normalizeText(student?.batch);
+    const seen = new Set<string>();
 
     return notices.filter((n) => {
       if ((n.type || 'exam') !== 'exam' || !isPublished(n)) return false;
       if (!isSelectedModuleContent(n.moduleId, n.moduleName, n.module, n.subject)) {
         return false;
       }
+      if (studentBatch && n.batch && normalizeText(n.batch) !== studentBatch) {
+        return false;
+      }
       const examDateStr = String(n.date || n.examDate || '').split('T')[0];
       if (examDateStr && examDateStr < todayStr) return false;
+      const dedupeKey = [
+        normalizeText(n.title),
+        normalizeText(n.moduleName || n.module || n.subject),
+        examDateStr,
+        String(n.startTime || ''),
+        String(n.endTime || ''),
+      ].join('|');
+      if (seen.has(dedupeKey)) return false;
+      seen.add(dedupeKey);
       return true;
     });
   }, [
     notices,
+    student?.batch,
     selectedModuleIds,
     selectedModuleNames,
     studentModuleSelectionSet,

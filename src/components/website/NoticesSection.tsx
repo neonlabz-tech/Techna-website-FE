@@ -77,8 +77,14 @@ export default function NoticesSection({
 
   const visibleAnnouncements = useMemo(() => {
     const studentBatch = student?.batch?.trim();
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
     return announcements.filter((announcement) => {
+      if (announcement.expiryDate && announcement.expiryDate < todayStr) {
+        return false;
+      }
+
       const target = getAnnouncementTarget(announcement);
 
       if (target === 'All Students') return true;
